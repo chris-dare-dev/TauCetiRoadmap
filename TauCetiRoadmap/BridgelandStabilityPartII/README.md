@@ -1,6 +1,7 @@
 # Roadmap: Bridgeland stability conditions on smooth projective varieties
 
-**Summary.** Let `X` be a smooth projective variety over `ℂ` and `D(X)` its bounded derived category of
+**Summary.** Let `X` be a smooth projective variety over an algebraically closed field `k` of
+characteristic zero, for instance `ℂ`, and `D(X)` its bounded derived category of
 coherent sheaves. The headline theorem is Chunyi Li's: `D(X)` carries a Bridgeland stability
 condition, with the support property, for every such `X`. The proof needs no Bogomolov–Gieseker
 inequality. It builds stability conditions on a power `Eⁿ` of an elliptic curve, pushes them down to
@@ -72,9 +73,11 @@ particular these are:
 - the quadratic-form support property;
 - the left actions of its §6.
 
-1. **Base field and varieties.** The base field is `ℂ`. A *variety* is an integral separated scheme of
-   finite type over `Spec ℂ`. "Smooth projective variety" means smooth and projective over `Spec ℂ`,
-   with projectivity in the sense of Tau Ceti's `Scheme.IsProjectiveOver ℂ`. Points are closed points,
+1. **Base field and varieties.** The base field `k` is algebraically closed of characteristic zero.
+   Every statement is made for an arbitrary such `k`; the sources work over `ℂ`, and their proofs use
+   only that `k` is algebraically closed of characteristic zero. A *variety* is an integral separated
+   scheme of finite type over `Spec k`. "Smooth projective variety" means smooth and projective over
+   `Spec k`, with projectivity in the sense of Tau Ceti's `Scheme.IsProjectiveOver k`. Points are closed points,
    and `n = dim X`.
 2. **The derived category.** `D(X)` is SchemeAndStackFoundations' `DCoh X` (§2.18 there): the full
    triangulated subcategory of `DQCoh X` of complexes with bounded coherent cohomology. `Coh(X) ⊂ D(X)`
@@ -111,7 +114,7 @@ particular these are:
    Their class maps are `v ∘ f^*` and `v ∘ f_*`, into the image lattices. The Lean names are
    `pushforwardStab` and `pullbackStab`. The name records where the result lives: `f_♯` lands on the
    target of `f`, and `f^♯` on its source.
-9. **Elliptic curves, products and quotients.** `E` is a fixed complex elliptic curve with origin `0`.
+9. **Elliptic curves, products and quotients.** `E` is a fixed elliptic curve over `k` with origin `0`.
    - `ε : E → ℙ¹` is the quotient by `±1`, given by the Weierstrass `x`-coordinate.
    - `h = εⁿ : Eⁿ → (ℙ¹)ⁿ`.
    - `s : (ℙ¹)ⁿ → ℙⁿ` sends `n` points to the binary form of degree `n` vanishing on them.
@@ -130,7 +133,7 @@ For a smooth projective variety `X`, prove:
   stop after `n` steps, where the kernel is locally free by finite global dimension of the local
   rings (Mathlib `HasProjectiveDimensionLE`);
 - hence `D(X)` is essentially small, and BridgelandStability's `TriangulatedK0 (D(X))` exists;
-- `Hom(E, F[i])` is a finite-dimensional complex vector space for all `E, F ∈ D(X)`, and vanishes for
+- `Hom(E, F[i])` is a finite-dimensional `k`-vector space for all `E, F ∈ D(X)`, and vanishes for
   `|i|` large;
 - **Serre duality**: `Hom(E, F[i]) ≅ Hom(F, E ⊗ ω_X[n − i])^∨`, naturally in `E` and `F`. The route
   goes from SchemeAndStackFoundations §2.20 (`cm_serre_duality`), which treats sheaves, through the
@@ -310,7 +313,7 @@ Theorem 3.5.1, whose proof Li–Macrì–Perry–Stellari–Zhao complete).
 
 - Every Noetherian bounded t-structure on `D(X)`, or on `D_T(X)`, is invariant under the action of a
   connected smooth algebraic group `G` acting through a kernel.
-- If `v` is numerical, every stability condition with respect to `v` is `G(ℂ)`-invariant.
+- If `v` is numerical, every stability condition with respect to `v` is `G(k)`-invariant.
 
 Prove both for the actions used later (Li–Macrì–Perry–Stellari–Zhao, Examples 2.21 and 2.22):
 
@@ -568,7 +571,7 @@ that `d(σ, ω) < 1` implies `ω ≲ σ[1]`, from the metric of BridgelandStabil
 
 ### 7.1 Schubert polynomials and the bimodule filtration
 
-Let `R = ℂ[x₁, …, xₙ]`, with `Sₙ` permuting the variables. Define the divided-difference operators
+Let `R = k[x₁, …, xₙ]`, with `Sₙ` permuting the variables. Define the divided-difference operators
 `∂ᵢ = (1 − sᵢ)/(xᵢ − x_{i+1})`, and prove that `∂_w` does not depend on the reduced word chosen for
 `w`. Define:
 
@@ -690,7 +693,7 @@ The result is a stability condition with respect to the image of `K_num(X)` unde
 `K_num(ℙⁿ)`. Its support property comes from §4.1, which Li does not verify. Every `k(x)` is
 `ι^♯σ`-semistable of phase `1`.
 
-**Li's theorem.** For every smooth projective complex variety `X`, `D(X)` has a stability condition
+**Li's theorem.** For every smooth projective variety `X` over `k`, `D(X)` has a stability condition
 with the support property, with respect to a class map factoring through `K_num(X)`.
 
 *Needs:* §§0.1, 0.4, 1.2, 4.1, 7.3; Tau Ceti Serre vanishing on projective space
@@ -699,14 +702,14 @@ with the support property, with respect to a class map factoring through `K_num(
 **Checks.**
 - For `X = ℙⁿ` and `ι` the identity, `ι^♯σ = σ`.
 - Let `X` be a point and `ι` the inclusion of a point `p`. Then `ι^♯σ` is the stability condition on
-  `D(Vect)` (BridgelandStability §8.1) in which `ℂ` has phase `1` and central charge `Z_σ(k(p))`,
-  because `ι_*ℂ = k(p)` lies in `P_σ(1)`.
+  finite-dimensional `k`-vector spaces (BridgelandStability §8.1, over `k`) in which `k` has phase `1`
+  and central charge `Z_σ(k(p))`, because `ι_*k = k(p)` lies in `P_σ(1)`.
 
 ## Layer 9: worked examples
 
 ### 9.1 Elliptic curves
 
-For a complex elliptic curve `E`, prove:
+For an elliptic curve `E` over `k`, prove:
 
 - every numerical stability condition is geometric (§6.4);
 - the stability conditions with `k(x)` of phase `1` and central charge `Z^{B,ω}` are exactly the
