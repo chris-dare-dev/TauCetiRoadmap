@@ -200,7 +200,10 @@ over `ℂ`: the two isomorphisms whose ranks are compared; over a ring the rank 
   F-symbols over `ℤ`. The hexagons at `a = b = c = 1` reduce to `(R^{11}_0)² = F^{111}_1`, so
   `F^{111}_1 = 1` has the two R-symbols `R^{11}_0 = ±1` over `ℤ`, and `F^{111}_1 = −1` has none
   over `ℤ` and two, `R^{11}_0 = ±i`, over `ℤ[i]`.
-- The triangle forces `F^{ubc}_d = F^{abu}_d = 1` on the unit-indexed blocks (derived in 1.3).
+- The triangle and the pentagon force `F^{ubc}_d = F^{abu}_d = 1` on the unit-indexed blocks
+  (derived in 1.3). The triangle alone does not: on `ι = ℤ/2` over `ℚ`, `F^{u11}_u = 2` with all
+  other entries `1` satisfies the inverse laws and the triangle, and the pentagon at
+  `(u, u, 1, 1)` reads `f = f²`.
 
 ### Dependencies
 
